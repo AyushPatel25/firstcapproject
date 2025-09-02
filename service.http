@@ -1,0 +1,47 @@
+### Reading Employee Details
+GET http://localhost:4004/odata/v4/employee-odata/EmployeeSet
+
+
+### Creating Record in Employee Table
+POST http://localhost:4004/odata/v4/employee-odata/EmployeeSet
+Content-Type: application/json
+
+{
+  "firstName": "Meera",
+  "lastName": "Iyer",
+  "address": "Coimbatore",
+  "mobile": "9098765432",
+  "email": "meera.iyer@example.com",
+  "createdAt": "2025-09-02T04:20:12.321Z",
+  "createdBy": "anonymous",
+  "modifiedAt": "2025-09-02T04:20:12.321Z",
+  "modifiedBy": "anonymous",
+  "salary": 78500.35,
+  "designation": "Business Analyst",
+  "country_code": "IN",
+  "familyMembers" : [{
+    "relationShip": "Spouse",
+    "firstName": "Priya",
+    "lastName": "Patel",
+    "address": "Ahmedabad",
+    "mobile": "9876501234",
+    "email": "priya.patel@example.com"
+  },{
+    "relationShip": "Father",
+    "firstName": "Ramesh",
+    "lastName": "Shah",
+    "address": "Mumbai",
+    "mobile": "9123004567",
+    "email": "ramesh.shah@example.com"
+  }]
+}
+
+
+### Update Record in Employee Table
+PATCH  http://localhost:4004/odata/v4/employee-odata/EmployeeSet(ID='4ec9964a-a46e-4f6b-85b9-1344c70242f7')
+Content-Type: application/json   //use PATCH because update only one field instend of use PUT the update lastName any other field put as empty so in put all field pass with updated one field
+
+
+{
+    "lastName": "Murti"
+}
